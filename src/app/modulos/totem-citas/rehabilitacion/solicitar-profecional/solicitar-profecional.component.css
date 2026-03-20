@@ -1,0 +1,9 @@
+.fondo{
+    background-image: url("../../../../../../public/img/fondos/fondo_2.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+h1{
+    font-weight: bold !important;
+}

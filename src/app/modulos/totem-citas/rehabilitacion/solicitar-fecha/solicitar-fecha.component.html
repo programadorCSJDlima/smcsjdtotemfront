@@ -1,0 +1,95 @@
+<div class="fondo w-full min-h-screen max-h-screen flex justify-between items-center">
+    <div class="w-[30%] min-h-screen max-h-screen flex flex-col mr-3 ml-8">
+        <div class="w-full flex">
+            <button class="bg-[#00b4cc] text-white w-[33%] rounded flex items-center justify-center m-3 active:bg-[#005f6b] p-3" (click)="atras()">
+                <mat-icon aria-hidden="false" fontIcon="arrow_back_ios" class="h-full"></mat-icon> Atras
+            </button>
+            <button class="bg-[#00b4cc] text-white w-[33%] rounded flex items-center justify-center m-3 active:bg-[#005f6b] p-3" (click)="salir()">
+                <mat-icon aria-hidden="false" fontIcon="logout" class="h-full"></mat-icon> Salir
+            </button>
+        </div>
+        
+        <!-- Contenedor flex para imagen, asegurando que no exceda la altura -->
+        <div class="flex-1 overflow-hidden">
+            <img src="img/personajes/doctora_fecha.png" class="object-contain w-full h-full" alt="">
+        </div>
+    </div>
+    <div class="w-[60%] min-h-screen max-h-screen flex items-center">
+        <form class="w-full max-h-screen flex flex-col items-center overflow-auto padre p-5">
+            <!-- <img src="img/granada_cielo.png" class="w-16 h-16 mb-5"> -->
+            <div class="flex flex-col justify-center w-full mb-7">
+                <div class="flex justify-center p-3 border-2 border-[#00b4cc] mt-4">
+                    <label class="text-xl flex items-center"> <mat-icon aria-hidden="false"  fontIcon="calendar_month"></mat-icon> Fechas Programadas</label>
+                </div>
+                @if(fechasProgramadas()){
+                    <div class="flex items-center justify-center flex-wrap">
+                        <div class="h-full" [ngClass]="{'cursor-pointer':!disabledAnteriorFechaProgramada()}" (click)="anteriorFechaProgramada()">
+                            <mat-icon aria-hidden="false" fontIcon="arrow_back_ios" [ngClass]="{'text-gray-300':disabledAnteriorFechaProgramada()}" class="h-full w-[5%]"></mat-icon>
+                        </div>
+                        <div class="flex w-[90%]">
+                            @for (fechaProgramada of fechasProgramadas(); track $index) {
+                                @if($index < paginaFechasProgramadas()*3 && $index >= (paginaFechasProgramadas()-1)*3){
+                                    <button type="button" (click)="escogerFecha(formatearParaServicio(fechaProgramada))" class="border-[#00b4cc] border-2 text-[#00b4cc] w-[33%] rounded flex items-center justify-center m-3 active:bg-[#005f6b] active:text-white p-3">
+                                        {{formatearFecha(fechaProgramada)}}
+                                    </button>
+                                }
+                            }@empty {
+                                <p class="text-center w-full mt-3">No hay Fechas programadas.</p>
+                            }
+                        </div>
+                        <div class="h-full" [ngClass]="{'cursor-pointer':!disabledSiguienteFechaProgramada()}" (click)="siguienteFechaProgramada()">
+                            <mat-icon aria-hidden="false" fontIcon="arrow_forward_ios" [ngClass]="{'text-gray-300':disabledSiguienteFechaProgramada()}" class="h-full w-[5%]"></mat-icon>
+                        </div>
+                    </div>
+                }@else if (errorAlCargarFechasProgramadas()) {
+                    <p class="text-center mt-3">Hubo un error al cargar las fechas programadas.</p>
+                }@else if (errorAlCargarFechasProgramadas()==false) {
+                    <p class="text-center mt-3">Cargando fechas programadas.</p>
+                }
+            </div>
+
+            @if(programaciones()){
+                @for(programacion of programaciones(); track $index){
+                    @if(programacion.getSoloCuposLibres().length > 0){
+                        <div class="flex flex-col justify-center w-full">
+                            <div class="flex justify-center p-3 border-2 border-[#00b4cc] mt-4">
+                                <label class="text-xl flex items-center"> <mat-icon aria-hidden="false" fontIcon="person"></mat-icon> {{programacion.getMednam()}}</label>
+                            </div>
+                            <div class="flex items-center justify-center flex-wrap">
+                                <div class="h-full" [ngClass]="{'cursor-pointer':!disabledAnteriorProgramacion($index)}" (click)="anteriorProgramacion($index)">
+                                    <mat-icon aria-hidden="false" [ngClass]="{'text-gray-300':disabledAnteriorProgramacion($index)}" 
+                                        fontIcon="arrow_back_ios" class="h-full w-[5%]">
+                                    </mat-icon>
+                                </div>
+                                <div class="flex w-[90%] justify-center">
+                                    @for(cupo of programacion.getSoloCuposLibres() ; track $index){
+                                        @if($index < programacion.getPaginaActual()*3 && $index >= (programacion.getPaginaActual()-1)*3){
+                                            <button type="button" (click)="escogerHora(programacion, $index )" class="bg-[#00b4cc] text-white w-[33%] rounded flex items-center justify-center m-3 active:bg-[#005f6b] p-3">
+                                                {{formatearToHora(cupo.fechaAndHoraCita)}}
+                                            </button>
+                                        }
+                                    }
+                                </div>
+                                <div class="h-full" [ngClass]="{'cursor-pointer':!disabledSiguienteProgramacion($index)}" (click)="siguienteProgramacion($index)">
+                                    <mat-icon aria-hidden="false" [ngClass]="{'text-gray-300':disabledSiguienteProgramacion($index)}" 
+                                        fontIcon="arrow_forward_ios" class="h-full w-[5%]">
+                                    </mat-icon>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    
+                }@empty {
+                    <p class="text-center w-full mt-3">Ya no hay cupos para esta fecha.</p>
+                }
+            }@else if(errorAlCargarProgramacion()){
+                <p class="text-center w-full mt-3">Error al cargar las programaciones, comunicarse con soporte.</p>
+            }@else if(!errorAlCargarProgramacion() && cliquearonFecha()){
+                <div class="w-16 h-16 border-4 border-t-4 border-gray-300 border-solid rounded-full animate-spin border-t-[#00b4cc] mb-5"></div>
+                <p class="text-center w-full mt-3">Buscando cupos...</p>
+            }@else if(!errorAlCargarProgramacion() && !cliquearonFecha()){
+                <p class="text-center w-full mt-3">Escoja una fecha porfavor.</p>
+            }
+        </form>
+    </div>
+</div>

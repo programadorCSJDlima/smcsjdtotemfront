@@ -1,0 +1,35 @@
+<div class="fondo w-full min-h-screen max-h-screen flex justify-between items-center">
+    <div class="w-[35%] min-h-screen flex mr-3">
+        <img src="img/personajes/Ticket.png" class="max-h-screen self-end" alt="">
+    </div>
+    <div class="w-[65%] min-h-screen max-h-screen flex flex-col items-center justify-center">
+        <div class="w-[50%] flex justify-center bg-white border-2 rounded-md border-black">
+            <div id="ticket" class="flex flex-col py-4 ">
+                <label class="text-2xl text-center w-full">COMPROBANTE DE CITA</label>
+                <p class="text-2xl w-full text-center">===========================</p>
+                <p class="text-2xl text-center">{{this.getTicket()?.fechaCita + " " + this.getTicket()?.horaCitia}}</p>
+                <p class="text-2xl text-center">H.C.{{this.getTicket()?.hcPaciente}}</p>
+                <br>
+                <p>Paciente: {{this.getTicket()?.nombrePaciente}}</p>
+                <p>Servico: {{this.getTicket()?.desServicio}}</p>
+                <p>Terapista: {{this.getTicket()?.nombreProfSalud}}</p>
+                <p>Reserva: 0</p>
+                <br>
+                <br>
+                <p class="text-center w-full">Recordar que la cita debe ser pagada antes de las proximas 2 horas.</p>
+            </div>
+        </div>
+
+        <div class="w-[80%] justify-center flex items-center m-3">
+            <button class="bg-[#00b4cc] text-white w-[33%] rounded text-center m-3 active:bg-[#005f6b] p-3" (click)="imprimirTicket()">
+                Imprimir
+            </button>
+            <button class="bg-[#ffffff] text-[#00b4cc] border-[#00b4cc] border-2 w-[33%] rounded text-center m-3 active:bg-[#005f6b] p-3" (click)="salir()">
+                Salir
+            </button>
+        </div>
+        
+    </div>
+
+    
+</div>

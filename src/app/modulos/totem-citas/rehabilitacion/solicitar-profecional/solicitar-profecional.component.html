@@ -1,0 +1,47 @@
+<div class="fondo w-full min-h-screen flex justify-end items-center">
+    <div class="w-[50%] min-h-screen flex mr-3">
+        <img src="img/personajes/doctora_servicio.png" class="max-h-screen self-end" alt="">
+    </div>
+    <div class="w-[45%] min-h-screen flex items-center">
+        @if(formulario){
+            <form [formGroup]="formulario!" class="w-full mr-20 flex flex-col items-center">
+                <img src="img/granada_cielo.png" class="w-28 h-28 mb-5">
+                <!--
+                <h1 class="mb-28 text-[#00b4cc] font-bold">
+                    Bienvenido
+                </h1>
+                -->
+                    <label class="flex flex-col w-full mb-2">Seleccione el servicio:
+                        <select [formControl]="servicio" (change)="buscarProfesionales()" class="border-gray-400 border-2 h-12 rounded-md w-full p-3 outline-[#00b4cc]">
+                            @for(serv of servicios(); track $index){
+                                <option [ngValue]="serv">{{serv.serdes}}</option>
+                            }
+                        </select>
+                    </label>
+
+                    <label class="w-full mb-5">
+                        <input (change)="clickSeleccionarProfecional()" [formControl]="selecionarProfecional" type="checkbox" class="mr-2"> Escoger Licenciado.
+                    </label>
+
+                    @if(selecionarProfecional.value){
+                        <label class="flex flex-col w-full mb-5">Seleccione el Medico:
+                            <select [formControl]="profecional" class="border-gray-400 border-2 h-12 rounded-md w-full p-3 outline-[#00b4cc]">
+                                @for(prof of profecionales(); track $index){
+                                    <option [ngValue]="prof">{{prof.mednam}}</option>
+                                }
+                            </select>
+                        </label>
+                    }
+                <div class="w-full flex justify-between">
+                    <button type="button" (click)="volver()" class="border-[#00b4cc] border-2 w-[48%] rounded-md active:bg-[#005f6b] active:text-white text-[#00b4cc] py-3">
+                        Volver
+                    </button>
+                    <button type="button" (click)="buscar()" class="bg-[#00b4cc] w-[48%] rounded-md active:bg-[#005f6b] active:text-white text-white py-3">
+                        Siguiente
+                    </button>
+                </div>
+                
+            </form>
+        }
+    </div>
+</div>

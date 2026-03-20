@@ -1,0 +1,29 @@
+<div class="flex justify-center items-center bg-gray-100 font-[sans-serif] h-full min-h-screen p-4">
+    <div class="grid justify-center max-w-md mx-auto">
+      <form [formGroup]="form" (ngSubmit)="ingresar()" class="bg-white rounded-2xl px-6 pt-6 pb-9 -mt-24 relative z-10 shadow-2xl w-[310px]">
+        <div class="mb-5 flex justify-center">
+            <img src="img/granada_cielo.png" class="w-[100px]" alt="icono no disponible">
+        </div>
+        <p class = "text-center mb-7 font-sans"> SISTEMA DE ADMINISTRACION DE TOTEMS </p>
+        <div class="relative flex items-center">
+          <input formControlName="user" type="text" required class="w-full text-gray-800 text-sm border-b border-gray-300 focus:border-blue-600 px-2 py-3 outline-none" placeholder="Enter usuario" />
+        </div>
+
+        <div class="mt-6">
+          <div class="relative flex items-center">
+            <input formControlName="password" type="password" required class="w-full text-gray-800 text-sm border-b border-gray-300 focus:border-blue-600 px-2 py-3 outline-none" placeholder="Enter password" />
+          </div>
+        </div>
+
+        <div class="mt-5">
+          <button type="submit" class="w-full py-2.5 px-4 text-sm font-semibold tracking-wider rounded-md text-white hover:bg-[#005f6b] bg-[#00b4cc]  focus:outline-none">
+              Ingresar
+          </button>
+        </div>
+        <p class="text-center text-[12px] text-gray-600 mt-5">
+            © 2024 - Clinica San Juan de Dios. <br>
+            {{global_$.version}}
+        </p>
+      </form>
+    </div>
+</div>
